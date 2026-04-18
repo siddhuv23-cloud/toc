@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFA Minimizer | Theory of Computation Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DFA Minimization Tool</h1>
+            <p>Optimize Deterministic Finite Automata using the Table Filling Algorithm.</p>
+            <!-- <div style="display: flex; justify-content: center; margin-top: 1rem;">
+                <img src="hero.png" alt="DFA Visualization" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent-color); box-shadow: 0 0 20px var(--accent-glow);">
+            </div> -->
+        </header>
+
+        <div class="grid">
+            <!-- DFA Definition Panel -->
+            <section class="card fade-in">
+                <h2>Define DFA</h2>
+                <div class="form-group">
+                    <label for="states">States (comma separated)</label>
+                    <input type="text" id="states" placeholder="e.g. q0, q1, q2, q3, q4, q5">
+                </div>
+                <div class="form-group">
+                    <label for="alphabet">Input Alphabet (comma separated)</label>
+                    <input type="text" id="alphabet" placeholder="e.g. 0, 1">
+                </div>
+                <div class="form-group">
+                    <label for="startState">Start State</label>
+                    <input type="text" id="startState" placeholder="e.g. q0">
+                </div>
+                <div class="form-group">
+                    <label for="acceptStates">Accept (Final) States (comma separated)</label>
+                    <input type="text" id="acceptStates" placeholder="e.g. q1, q3, q5">
+                </div>
+                <div class="form-group">
+                    <label for="transitions">Transitions (Format: state,symbol=nextState)</label>
+                    <textarea id="transitions" rows="6" placeholder="q0,0=q1&#10;q0,1=q3&#10;q1,0=q0&#10;q1,1=q2&#10;..."></textarea>
+                </div>
+                <div class="btn-group">
+                    <button id="minimizeBtn" class="btn-primary">
+                        Minimize DFA
+                    </button>
+                    <button id="loadExampleBtn" class="btn-secondary">
+                        Load Example
+                    </button>
+                    <button id="resetBtn" class="btn-secondary">
+                        Reset
+                    </button>
+                </div>
+            </section>
+
+            <!-- Live Preview / Input Table -->
+            <section class="card fade-in" style="animation-delay: 0.1s;">
+                <h2>Current DFA Table</h2>
+                <div id="originalTableContainer" class="table-container">
+                    <p style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+                        Enter DFA components to see the transition table.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Progress and Results (Hidden initially) -->
+        <div id="resultsSection" style="display: none; margin-top: 3rem;">
+            <div class="card fade-in">
+                <h2>Minimization Process</h2>
+                <div id="processSteps"></div>
+            </div>
+
+            <div class="grid" style="margin-top: 2rem;">
+                <div class="card fade-in">
+                    <h2>Minimized DFA Table</h2>
+                    <div id="minimizedTableContainer" class="table-container"></div>
+                </div>
+                <div class="card fade-in">
+                    <h2>Summary</h2>
+                    <div id="summaryContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Theory Section -->
+        <section class="theory-section fade-in">
+            <h3>Understanding DFA Minimization</h3>
+            <div class="grid">
+                <div>
+                    <p><strong>What is DFA Minimization?</strong></p>
+                    <p>DFA minimization is the process of transforming a given DFA into an equivalent DFA that has the minimum number of states. This is important for reducing hardware or software complexity when implementing automata.</p>
+                </div>
+                <div>
+                    <p><strong>When can states be merged?</strong></p>
+                    <p>Two states $p$ and $q$ are considered <strong>equivalent</strong> if for every possible input string $w$, starting from $p$ leads to an accepting state if and only if starting from $q$ also leads to an accepting state. Equivalent states can be merged without changing the language accepted by the automaton.</p>
+                </div>
+            </div>
+            <p style="margin-top: 1rem; font-style: italic;">
+                The <strong>Table Filling Method</strong> (Myhill-Nerode) works by identifying pairs of states that are "distinguishable". Any pair that isn't distinguishable must be equivalent.
+            </p>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="dfa.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
